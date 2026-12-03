@@ -59,6 +59,20 @@ export function assertOffer(offer: AssetOffer): AssetOffer {
   return offer;
 }
 
+/** How many slots are exact templates versus schema wildcards. */
+export function slotMix(slots: readonly RequireSlot[]): { exact: number; wildcard: number } {
+  if (slots.length === 0) throw new Error("empty recipe");
+  if (slots.length > MAX_SLOTS) throw new Error("bad asset batch");
+  let exact = 0;
+  let wildcard = 0;
+  for (const slot of slots) {
+    assertSlot(slot);
+    if (slot.templateId === -1) wildcard += 1;
+    else exact += 1;
+  }
+  return { exact, wildcard };
+}
+
 /**
  * Assign each recipe slot to a unique offered asset.
  * Exact slots bind first; remaining assets fill schema wildcards.
