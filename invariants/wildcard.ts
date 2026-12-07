@@ -73,6 +73,18 @@ export function slotMix(slots: readonly RequireSlot[]): { exact: number; wildcar
   return { exact, wildcard };
 }
 
+/** True when every slot is an exact template (no wildcards). */
+export function isAllExact(slots: readonly RequireSlot[]): boolean {
+  const mix = slotMix(slots);
+  return mix.wildcard === 0;
+}
+
+/** True when every slot is a schema wildcard. */
+export function isAllWildcard(slots: readonly RequireSlot[]): boolean {
+  const mix = slotMix(slots);
+  return mix.exact === 0;
+}
+
 /**
  * Assign each recipe slot to a unique offered asset.
  * Exact slots bind first; remaining assets fill schema wildcards.
