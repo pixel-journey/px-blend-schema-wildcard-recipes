@@ -1,8 +1,9 @@
-import { describe, expect, it } from "vitest";
+import { describe, it } from "node:test";
+import assert from "node:assert/strict";
 import {
   planCraftHandoff,
   wildcardIsNotMintTemplate,
-} from "./craftHandoff";
+} from "./craftHandoff.ts";
 
 describe("craftHandoff", () => {
   it("projects matched offers into craft ingredients in slot order", () => {
@@ -25,13 +26,13 @@ describe("craftHandoff", () => {
       },
     ];
     const hand = planCraftHandoff(slots, offers, "alice");
-    expect(hand.ok).toBe(true);
+    assert.equal(hand.ok, true);
     if (hand.ok) {
-      expect(hand.orderedAssetIds).toEqual([10n, 20n]);
-      expect(hand.ingredients[0].templateId).toBe(1001);
-      expect(hand.ingredients[1].templateId).toBe(2002);
-      expect(hand.ingredients.every((i) => i.templateId !== -1)).toBe(true);
+      assert.deepEqual(hand.orderedAssetIds, [10n, 20n]);
+      assert.equal(hand.ingredients[0].templateId, 1001);
+      assert.equal(hand.ingredients[1].templateId, 2002);
+      assert.equal(hand.ingredients.every((i) => i.templateId !== -1), true);
     }
-    expect(wildcardIsNotMintTemplate()).toBe(true);
+    assert.equal(wildcardIsNotMintTemplate(), true);
   });
 });
