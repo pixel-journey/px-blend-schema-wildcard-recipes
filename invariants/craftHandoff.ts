@@ -12,7 +12,7 @@ import {
   matchSlots,
   type AssetOffer,
   type RequireSlot,
-} from "./wildcard";
+} from "./wildcard.ts";
 
 /** Shape expected by px-blend-simple-nft-to-nft Ingredient. */
 export type CraftIngredient = {
