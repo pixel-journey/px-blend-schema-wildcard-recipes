@@ -10,6 +10,8 @@ Educational **two-pass** matcher: exact slots first, then schema wildcards. Retu
 | [SECURITY.md](SECURITY.md) | Greedy matcher attack |
 | [SOURCES.md](SOURCES.md) | AtomicAssets + siblings |
 
+A recipe of `20` slots matches. A recipe of `21` does not. Template id `-2` is not a wildcard. [TWENTY-IS-THE-CAP.md](TWENTY-IS-THE-CAP.md).
+
 ```bash
 npm test
 ```
